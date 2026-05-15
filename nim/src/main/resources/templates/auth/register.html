@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register Akun</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #14245a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .register-card {
+            width: 560px;
+            background: #fff;
+            border-radius: 8px;
+            padding: 40px;
+        }
+
+        h1 {
+            margin: 0 0 28px;
+            color: #06142e;
+            font-size: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 17px;
+            color: #06142e;
+        }
+
+        input, select {
+            width: 100%;
+            height: 56px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 0 14px;
+            font-size: 18px;
+            color: #111827;
+            background: #fff;
+        }
+
+        input::placeholder {
+            color: #7b8491;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        button {
+            width: 100%;
+            height: 50px;
+            background: #14245a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0e1b46;
+        }
+
+        .login-text {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 17px;
+        }
+
+        .login-text a {
+            color: #06142e;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-card">
+    <h1>Register Akun</h1>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/register}" th:object="${user}" method="post">
+
+        <!-- STEP 1 -->
+        <div class="step active" id="step1">
+            <div class="form-group">
+                <label>Nama Anda</label>
+                <input type="text" th:field="*{name}" placeholder="Masukkan Nama Anda" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Anda</label>
+                <input type="email" th:field="*{email}" placeholder="Masukkan Email Anda" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" th:field="*{password}" placeholder="********" required>
+            </div>
+
+            <div class="form-group">
+                <label>Konfirmasi Password</label>
+                <input type="password" name="confirmPassword" placeholder="********" required>
+            </div>
+
+            <div class="button-row">
+                <button type="button" onclick="nextStep(2)">Selanjutnya</button>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step" id="step2">
+            <div class="form-group">
+                <label>Jenis Kelamin</label>
+                <select th:field="*{gender}" required>
+                    <option value="">Pilih Jenis Kelamin</option>
+                    <option value="Laki-laki">Laki - laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Asal Sekolah</label>
+                <input type="text" th:field="*{school}" placeholder="SMAN 1 Indonesia" required>
+            </div>
+
+            <div class="form-group">
+                <label>Posisi Anda</label>
+                <select th:field="*{position}" required>
+                    <option value="">Pilih Posisi</option>
+                    <option value="Pelajar SD Sederajat">Pelajar SD Sederajat</option>
+                    <option value="Pelajar SMP Sederajat">Pelajar SMP Sederajat</option>
+                    <option value="Pelajar SMA Sederajat">Pelajar SMA Sederajat</option>
+                    <option value="Mahasiswa">Mahasiswa</option>
+                    <option value="Pekerja">Pekerja</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Provinsi Anda</label>
+                <input type="text" th:field="*{province}" placeholder="Provinsi Anda" required>
+            </div>
+
+            <div class="button-row">
+                <button type="button" onclick="nextStep(1)">Kembali</button>
+                <button type="button" onclick="nextStep(3)">Selanjutnya</button>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step" id="step3">
+            <div class="form-group">
+                <label>Instagram</label>
+                <input type="text" th:field="*{instagram}" placeholder="instagram">
+            </div>
+
+            <div class="form-group">
+                <label>Whatsapp</label>
+                <input type="text" th:field="*{whatsapp}" placeholder="+62 8123 4567 890" required>
+            </div>
+
+            <div class="form-group">
+                <label>Instansi Tujuan</label>
+                <input type="text" th:field="*{targetInstitution}" placeholder="Instansi tujuan" required>
+            </div>
+
+            <div class="form-group">
+                <label>Paket Pilihan</label>
+                <select th:field="*{selectedPackage}" required>
+                    <option value="">Pilih Paket</option>
+                    <option value="PAKET A1 TNI">PAKET A1 TNI</option>
+                    <option value="PAKET A1 SEKDIN">PAKET A1 SEKDIN</option>
+                    <option value="PAKET A1 UNHAN">PAKET A1 UNHAN</option>
+                    <option value="PAKET A1 POLRI">PAKET A1 POLRI</option>
+                    <option value="PAKET A2 TNI">PAKET A2 TNI</option>
+                    <option value="PAKET A2 SEKDIN">PAKET A2 SEKDIN</option>
+                    <option value="PAKET A2 UNHAN">PAKET A2 UNHAN</option>
+                    <option value="PAKET A2 POLRI">PAKET A2 POLRI</option>
+                    <option value="PAKET SMA UNGGULAN">PAKET SMA UNGGULAN</option>
+                    <option value="PAKET BINTARA TNI">PAKET BINTARA TNI</option>
+                    <option value="PAKET A3 PSIKOLOGI">PAKET A3 PSIKOLOGI</option>
+                    <option value="PAKET A3 TKD TNI">PAKET A3 TKD TNI</option>
+                    <option value="PAKET A3 SKD SEKDIN">PAKET A3 SKD SEKDIN</option>
+                    <option value="PAKET A3 AKADEMIK POLRI">PAKET A3 AKADEMIK POLRI</option>
+                    <option value="PAKET PSIKOLOGI 2">PAKET PSIKOLOGI 2</option>
+                    <option value="PAKET 1 SIMULATOR BASIC 1">PAKET 1 SIMULATOR BASIC 1</option>
+                    <option value="PAKET A3 AKADEMIK TNI">PAKET A3 AKADEMIK TNI</option>
+                    <option value="PAKET A3C PSIKOLOGI">PAKET A3C PSIKOLOGI</option>
+                    <option value="PAKET A3C AKADEMIK POLRI">PAKET A3C AKADEMIK POLRI</option>
+                </select>
+            </div>
+
+            <div class="button-row">
+                <button type="button" onclick="nextStep(2)">Kembali</button>
+                <button type="submit">Daftar</button>
+            </div>
+        </div>
+
+    </form>
+
+    <p class="login-text">
+        Sudah memiliki akun? <a href="/login">Login</a>
+    </p>
+</div>
+
+<script>
+    function nextStep(stepNumber) {
+        document.querySelectorAll('.step').forEach(function(step) {
+            step.classList.remove('active');
+        });
+
+        document.getElementById('step' + stepNumber).classList.add('active');
+    }
+</script>
+
+</body>
+</html>

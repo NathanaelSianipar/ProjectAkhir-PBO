@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Komplid Academy</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+        }
+
+        .topbar {
+            width: 100%;
+            height: 55px;
+            background: black;
+            color: white;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 40px;
+            font-size: 18px;
+        }
+
+        .navbar {
+            width: 100%;
+            height: 90px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .logo-area h1 {
+            font-size: 24px;
+            color: #111827;
+        }
+
+        .menu {
+            display: flex;
+            gap: 40px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #111827;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            color: #1d2f6f;
+        }
+
+        .login-btn {
+            width: 120px;
+            height: 45px;
+            border: none;
+            border-radius: 5px;
+            background: #1d2f6f;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .hero {
+            width: 100%;
+            height: calc(100vh - 145px);
+            background:
+                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url('/images/bg-home.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 90px;
+        }
+
+        .hero-content {
+            width: 700px;
+            color: white;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #8b2332;
+            padding: 14px 22px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h2 {
+            font-size: 72px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .hero-btn {
+            width: 270px;
+            height: 60px;
+            background: #005b96;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .hero-btn:hover {
+            background: #004b7d;
+        }
+
+        .advantages-section {
+    background: #f8fafc;
+    padding: 70px 90px 90px;
+    text-align: center;
+}
+
+.arrow-top {
+    color: #1d2f6f;
+    font-size: 26px;
+    letter-spacing: 10px;
+    margin-bottom: 40px;
+}
+
+.section-badge {
+    display: inline-block;
+    background: #7b2433;
+    color: white;
+    padding: 14px 24px;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-size: 42px;
+    color: #000;
+    margin-bottom: 70px;
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    max-width: 1360px;
+    margin: 0 auto;
+}
+
+.advantage-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    min-height: 350px;
+    padding: 0 35px 35px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.icon-shape {
+    width: 160px;
+    height: 160px;
+    background: #005174;
+    border-radius: 0 80px 80px 80px;
+    margin: 0 auto 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-shape span {
+    color: white;
+    font-size: 48px;
+}
+
+.advantage-card h3 {
+    font-size: 25px;
+    color: #06142e;
+    margin-bottom: 16px;
+    line-height: 1.35;
+}
+
+.advantage-card p {
+    font-size: 20px;
+    color: #374151;
+    line-height: 1.45;
+}
+
+.about-section {
+    width: 100%;
+    padding: 90px;
+    background: #ffffff;
+    display: flex;
+    gap: 70px;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-left {
+    width: 50%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap: 14px;
+}
+
+.image-large {
+    grid-row: span 2;
+    overflow: hidden;
+}
+
+.image-large img,
+.image-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.experience-box {
+    background: #7b2433;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.experience-box h2 {
+    font-size: 80px;
+    margin-bottom: 10px;
+}
+
+.experience-box p {
+    text-align: center;
+    line-height: 1.6;
+    font-size: 20px;
+}
+
+.about-right {
+    width: 50%;
+}
+
+.about-badge {
+    display: inline-block;
+    background: #0d4f73;
+    color: white;
+    padding: 12px 22px;
+    font-size: 20px;
+    margin-bottom: 24px;
+}
+
+.about-right h2 {
+    font-size: 52px;
+    color: #000;
+    line-height: 1.3;
+    margin-bottom: 28px;
+}
+
+.about-description {
+    font-size: 24px;
+    line-height: 1.8;
+    color: #374151;
+    margin-bottom: 40px;
+}
+
+.feature-item {
+    display: flex;
+    gap: 25px;
+    padding: 30px 0;
+    border-top: 1px solid #e5e7eb;
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: #e6edf5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1d2f6f;
+    font-size: 34px;
+    flex-shrink: 0;
+}
+
+.feature-content h3 {
+    font-size: 34px;
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+.feature-content p {
+    font-size: 22px;
+    color: #374151;
+    line-height: 1.7;
+}
+
+.graduation-section {
+    width: 100%;
+    background: #eef1fb;
+    padding: 90px 90px 70px;
+    position: relative;
+}
+
+.graduation-box {
+    background: #005174;
+    border-radius: 20px;
+    padding: 70px 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.graduation-arrows-top {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #d1d5db;
+    font-size: 30px;
+    letter-spacing: 10px;
+}
+
+.graduation-arrows-bottom {
+    position: absolute;
+    right: 45px;
+    bottom: 25px;
+    color: #d1d5db;
+    font-size: 42px;
+    letter-spacing: 8px;
+}
+
+.graduation-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 70px;
+    align-items: flex-start;
+}
+
+.graduation-title {
+    width: 35%;
+}
+
+.graduation-title h2 {
+    color: white;
+    font-size: 58px;
+    line-height: 1.35;
+}
+
+.graduation-stats {
+    width: 65%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 45px 30px;
+}
+
+.stat-item h3 {
+    color: white;
+    font-size: 60px;
+    margin-bottom: 12px;
+}
+
+.stat-item p {
+    color: white;
+    font-size: 26px;
+    line-height: 1.5;
+}
+
+.stars-row {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 60px;
+    color: #4f6aa3;
+    letter-spacing: 10px;
+}
+
+.institution-section {
+    width: 100%;
+    background: #eef1fb;
+    padding: 20px 90px 100px;
+    text-align: center;
+}
+
+.institution-stars {
+    font-size: 54px;
+    color: #4f6aa3;
+    letter-spacing: 10px;
+    margin-bottom: 15px;
+}
+
+.institution-title {
+    font-size: 48px;
+    color: #000;
+    margin-bottom: 70px;
+}
+
+.institution-grid {
+    max-width: 1450px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 32px;
+    text-align: center;
+}
+
+.institution-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px 18px 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.institution-card img {
+    width: 180px;
+    height: 170px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.institution-name {
+    background: #4b5563;
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    padding: 6px 0;
+    border-radius: 2px;
+}
+
+.program-section {
+    width: 100%;
+    background: #005174;
+    padding: 90px;
+}
+
+.program-container {
+    max-width: 1500px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.program-left {
+    width: 55%;
+    background: white;
+    padding: 70px;
+    position: relative;
+    min-height: 620px;
+}
+
+.program-arrows-top {
+    color: #7b2433;
+    font-size: 34px;
+    letter-spacing: 10px;
+    margin-bottom: 35px;
+}
+
+.program-left h2 {
+    font-size: 56px;
+    line-height: 1.35;
+    color: #1d2f6f;
+    margin-bottom: 55px;
+}
+
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.program-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 28px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.program-icon {
+    width: 48px;
+    height: 48px;
+    background: #005174;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.program-card span {
+    font-size: 28px;
+    color: #1f2937;
+    font-weight: 600;
+}
+
+.program-right {
+    width: 45%;
+    position: relative;
+}
+
+.program-right img {
+    width: 100%;
+    height: 620px;
+    object-fit: cover;
+}
+
+.program-logo {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 110px;
+    height: 110px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.program-logo img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    transform: rotate(-45deg);
+}
+
+.program-arrows-bottom {
+    position: absolute;
+    right: 20px;
+    bottom: -85px;
+    color: white;
+    font-size: 50px;
+    letter-spacing: 10px;
+}
+
+.gallery-section {
+    width: 100%;
+    background: #ffffff;
+    padding: 100px 90px 140px;
+    position: relative;
+}
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.gallery-badge {
+    display: inline-block;
+    background: #005174;
+    color: white;
+    padding: 12px 24px;
+    font-size: 20px;
+    margin-bottom: 24px;
+}
+
+.gallery-header h2 {
+    font-size: 54px;
+    color: #000;
+    margin-bottom: 18px;
+}
+
+.gallery-header p {
+    font-size: 24px;
+    color: #374151;
+}
+
+.gallery-content {
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-empty {
+    font-size: 30px;
+    color: #1f2937;
+}
+
+.gallery-arrow-left {
+    position: absolute;
+    left: 90px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #1d3d8f;
+    font-size: 42px;
+    letter-spacing: 12px;
+}
+
+.gallery-arrow-right {
+    position: absolute;
+    right: 90px;
+    bottom: 10px;
+    color: #1d3d8f;
+    font-size: 48px;
+    letter-spacing: 12px;
+}
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    🔔 Welcome
+</div>
+
+<div class="navbar">
+
+    <div class="logo-area">
+        <img src="/images/logo.png" alt="Logo">
+        <h1>Komplid Academy</h1>
+    </div>
+
+    <div class="menu">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Lulusan</a>
+        <a href="#">Program</a>
+        <a href="#">Galery</a>
+        <a href="#">Paket Saya</a>
+    </div>
+
+    <div>
+        <a href="/login">
+            <button class="login-btn">Login</button>
+        </a>
+    </div>
+
+</div>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="tag">
+            # Webinar & Bimbel Terkomplid
+        </div>
+
+        <h2>Komplid Academy.</h2>
+
+        <p>
+            Komplid Academy adalah platform digital edukasi yang didirikan pada
+            2020 sebagai bagian dari komplid. Komplid academy hadir untuk
+            memberikan layanan pendidikan, pelatihan dan bimbingan belajar yang
+            relevan dengan kebutuhan zaman.
+        </p>
+
+        <button class="hero-btn">
+            Lihat Tryout →
+        </button>
+
+    </div>
+
+</section>
+
+<section class="advantages-section">
+
+    <div class="arrow-top">▸ ▸ ▸ ▸</div>
+
+    <div class="section-badge">Kenapa Kami?</div>
+
+    <h2 class="section-title">Bimbel Dengan Berbagai Kelebihan</h2>
+
+    <div class="advantages-grid">
+
+        <div class="advantage-card">
+            <div class="icon-shape">
+                <span>▣</span>
+            </div>
+            <h3>Kelas Webinar</h3>
+            <p>Sesi berbasis daring dengan berbagai topik pendidikan dan pelatihan</p>
+        </div>
+
+        <div class="advantage-card">
+            <div class="icon-shape">
+                <span>▣</span>
+            </div>
+            <h3>Kelas Pelatihan<br>Upgrading</h3>
+            <p>Program peningkatan keterampilan & kompetensi</p>
+        </div>
+
+        <div class="advantage-card">
+            <div class="icon-shape">
+                <span>▣</span>
+            </div>
+            <h3>Kelas Bimbingan<br>Belajar</h3>
+            <p>Bimbingan intensif untuk persiapan ujian dan seleksi</p>
+        </div>
+
+        <div class="advantage-card">
+            <div class="icon-shape">
+                <span>▣</span>
+            </div>
+            <h3>Tryout</h3>
+            <p>Simulasi ujian untuk mengukur kesiapan peserta</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about-section">
+
+    <div class="about-left">
+
+        <div class="image-large">
+            <img src="/images/about1.jpg" alt="">
+        </div>
+
+        <div class="experience-box">
+            <h2>4+</h2>
+            <p>
+                Tahun Pengalaman<br>
+                Untuk Menghasilkan<br>
+                Lulusan Terbaik
+            </p>
+        </div>
+
+        <div class="image-small">
+            <img src="/images/about2.jpg" alt="">
+        </div>
+
+    </div>
+
+    <div class="about-right">
+
+        <div class="about-badge">
+            #ABOUT ME
+        </div>
+
+        <h2>
+            Solusi Belajar Terpercaya untuk Semua Jenjang Pendidikan
+        </h2>
+
+        <p class="about-description">
+            Komplid Academy telah menjadi solusi belajar yang terpercaya,
+            menjangkau siswa SMP, SMA/SMK/MA, mahasiswa, hingga para pejuang
+            CPNS di seluruh Nusantara.
+        </p>
+
+        <div class="feature-item">
+
+            <div class="feature-icon">
+                ▣
+            </div>
+
+            <div class="feature-content">
+                <h3>Paket Free</h3>
+                <p>
+                    Mengerjakan soal latihan yang dibuat untuk mencoba mengasah
+                    kemampuan yang dimiliki sehingga dapat mengukur tingkatan
+                    yang sudah dimiliki
+                </p>
+            </div>
+
+        </div>
+
+        <div class="feature-item">
+
+            <div class="feature-icon">
+                ▣
+            </div>
+
+            <div class="feature-content">
+                <h3>Paket Premium</h3>
+                <p>
+                    Ukuran yang akan dilakukan ketika akan lebih lagi
+                    meningkatkan proses belajar untuk bidang pendidikan yang
+                    akan dilakukan serta dapat menjadi bekal untuk memberikan
+                    pengalaman belajar yang lebih inten
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="graduation-section">
+
+    <div class="graduation-box">
+
+        <div class="graduation-arrows-top">
+            ▸ ▸ ▸ ▸
+        </div>
+
+        <div class="graduation-content">
+
+            <div class="graduation-title">
+                <h2>
+                    Presentase Kelulusan<br>
+                    Komplid Academy<br>
+                    Batch 7
+                </h2>
+            </div>
+
+            <div class="graduation-stats">
+
+                <div class="stat-item">
+                    <h3>326</h3>
+                    <p>Akademi TNI<br>(AKMIL, AAU, AAL)</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>38</h3>
+                    <p>AKPOL</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>39</h3>
+                    <p>IPDN</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>10</h3>
+                    <p>STIN</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>22</h3>
+                    <p>SMA TARNUS</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>25</h3>
+                    <p>UNHAN</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>80</h3>
+                    <p>Bintara TNI/POLRI</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="graduation-arrows-bottom">
+            ▸ ▸ ▸ ▸
+        </div>
+
+    </div>
+
+    <div class="stars-row">
+        ☆ ★ ☆ ★ ☆
+    </div>
+
+</section>
+
+<section class="institution-section">
+
+    <div class="institution-stars">
+        ☆ ★ ☆ ★ ☆
+    </div>
+
+    <h2 class="institution-title">
+        Daftar Instansi Lulusan Komplid Academy
+    </h2>
+
+    <div class="institution-grid">
+
+        <div class="institution-card">
+            <img src="/images/akmil.png" alt="AKMIL">
+            <div class="institution-name">AKMIL</div>
+        </div>
+
+        <div class="institution-card">
+            <img src="/images/akpol.png" alt="AKPOL">
+            <div class="institution-name">AKPOL</div>
+        </div>
+
+        <div class="institution-card">
+            <img src="/images/polri.png" alt="POLRI">
+            <div class="institution-name">POLRI</div>
+        </div>
+
+        <div class="institution-card">
+            <img src="/images/tni.png" alt="TNI">
+            <div class="institution-name">TNI</div>
+        </div>
+
+        <div class="institution-card">
+            <img src="/images/kedinasan.png" alt="KEDINASAN">
+            <div class="institution-name">KEDINASAN</div>
+        </div>
+
+        <div class="institution-card">
+            <img src="/images/sma-tarnus.png" alt="SMA TARNUS">
+            <div class="institution-name">SMA TARNUS</div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="program-section">
+
+    <div class="program-container">
+
+        <div class="program-left">
+
+            <div class="program-arrows-top">
+                ▸ ▸ ▸ ▸
+            </div>
+
+            <h2>
+                Program Komplid Academy<br>
+                Membuka Kesempatan Bagi:
+            </h2>
+
+            <div class="program-grid">
+
+                <div class="program-card">
+                    <div class="program-icon">✔</div>
+                    <span>Siswa SMP Sederajat</span>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">✔</div>
+                    <span>Siswa SMA/MA/SMK</span>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">✔</div>
+                    <span>Mahasiswa</span>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">✔</div>
+                    <span>Pejuang CPNS</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="program-right">
+
+            <img src="/images/program-image.jpg" alt="Program">
+
+            <div class="program-logo">
+                <img src="/images/logo.png" alt="Logo">
+            </div>
+
+            <div class="program-arrows-bottom">
+                ▸ ▸ ▸ ▸
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="gallery-section">
+
+    <div class="gallery-header">
+
+        <div class="gallery-badge">
+            #GALERY
+        </div>
+
+        <h2>Galery Kami</h2>
+
+        <p>Dokumentasi kegiatan Bimbel Komplid Academy</p>
+
+    </div>
+
+    <div class="gallery-content">
+
+        <div class="gallery-arrow-left">
+            ▸ ▸ ▸ ▸ ▸
+        </div>
+
+        <div class="gallery-empty">
+            Galeri Belum Tersedia
+        </div>
+
+        <div class="gallery-arrow-right">
+            ◂ ◂ ◂ ◂ ◂
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
